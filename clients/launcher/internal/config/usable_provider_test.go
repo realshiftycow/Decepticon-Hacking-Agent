@@ -1,6 +1,7 @@
 package config
 
 import (
+	"encoding/json"
 	"os"
 	"path/filepath"
 	"strings"
@@ -20,6 +21,26 @@ func writeHomeFile(t *testing.T, home, rel, content string) {
 	}
 	if err := os.WriteFile(path, []byte(content), 0o600); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestCustomOpenAIParity(t *testing.T) {
+	data, err := os.ReadFile("../../../../runtime/quantum-agent/fixtures/custom_openai_cases.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	var cases []struct {
+		Env   map[string]string
+		Route *string
+	}
+	if err := json.Unmarshal(data, &cases); err != nil {
+		t.Fatal(err)
+	}
+	for i, tc := range cases {
+		problem := ProviderProblem(tc.Env, "", "custom_openai_api")
+		if (problem == "") != (tc.Route != nil) {
+			t.Errorf("case %d: expected usable=%t, problem=%q", i, tc.Route != nil, problem)
+		}
 	}
 }
 
@@ -283,5 +304,19 @@ func TestValidateAuth_AlignedProviders(t *testing.T) {
 	})
 	if err == nil || !strings.Contains(err.Error(), "AZURE_API_BASE") {
 		t.Errorf("expected AZURE_API_BASE problem, got %v", err)
+	}
+}
+
+func TestCustomOpenAIBaseRejectsEmbeddedTemplateMarker(t *testing.T) {
+	env := map[string]string{
+		"CUSTOM_OPENAI_API_BASE": "http://your-host:8000/v1",
+		"CUSTOM_OPENAI_API_KEY":  "sk-local",
+	}
+	if problem := ProviderProblem(env, t.TempDir(), "custom_openai_api"); problem == "" {
+		t.Fatal("template base URL was accepted")
+	}
+	env["CUSTOM_OPENAI_API_BASE"] = "http://localhost:8000/v1"
+	if problem := ProviderProblem(env, t.TempDir(), "custom_openai_api"); problem != "" {
+		t.Fatalf("short key on a real base was rejected: %s", problem)
 	}
 }
