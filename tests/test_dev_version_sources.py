@@ -45,7 +45,11 @@ def test_python_source_versions_are_dev_of_latest_final() -> None:
 
 
 def test_rust_and_js_source_versions_are_dev_of_latest_final() -> None:
-    for path in ("runtime/quantum-agent/Cargo.toml", "clients/desktop/src-tauri/Cargo.toml"):
+    for path in (
+        "runtime/quantum-agent/Cargo.toml",
+        "clients/desktop/src-tauri/Cargo.toml",
+        "clients/tui/Cargo.toml",
+    ):
         data = tomllib.loads(_text(path))
         assert data["package"]["version"] == DEV, path
     for path in (
@@ -60,6 +64,7 @@ def test_rust_and_js_source_versions_are_dev_of_latest_final() -> None:
     for path, name in (
         ("runtime/quantum-agent/Cargo.lock", "decepticon-quantum-runtime"),
         ("clients/desktop/src-tauri/Cargo.lock", "decepticon-oss-desktop"),
+        ("clients/tui/Cargo.lock", "decepticon-tui"),
     ):
         assert re.search(rf'name = "{name}"\nversion = "{re.escape(DEV)}"', _text(path)), path
 
