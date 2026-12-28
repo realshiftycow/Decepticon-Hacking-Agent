@@ -17,6 +17,7 @@ dated version section and add a comparison link.
 
 ## [Unreleased]
 
+- Proposed OpenAI API LOW-tier default moved from the shut-down `gpt-5-nano` to `gpt-6-luna` in the Python tier map and both role catalogs; a successful provider response on the new route is not yet verified ([PR #2126](https://github.com/BitterSecurity/Decepticon/pull/2126); [issue #2077](https://github.com/BitterSecurity/Decepticon/issues/2077)).
 - Proposed preservation and validation of published v2.2.2 store Item slot fields during checkpoint preflight; nonempty stores still refuse migration before target writes ([PR #2095](https://github.com/BitterSecurity/Decepticon/pull/2095); [issue #2034](https://github.com/BitterSecurity/Decepticon/issues/2034)).
 - Changelog sync review for the protected status-convergence rule and correction of merged #2091 ([PR #2092](https://github.com/BitterSecurity/Decepticon/pull/2092)).
 - Merged mechanical synchronization of four already-merged PR statuses in this version history; no product behavior or release status changes ([PR #2091](https://github.com/BitterSecurity/Decepticon/pull/2091)).
