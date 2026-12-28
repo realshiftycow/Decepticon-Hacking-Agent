@@ -17,6 +17,7 @@ dated version section and add a comparison link.
 
 ## [Unreleased]
 
+- Proposed bounded v2.2.2 Item-only store import preserving namespace, key, JSON value and both timestamps, with an atomic imported baseline and source receipt; vectors, retry data, unsupported source shapes and post-start mutation provenance remain unqualified ([PR #2105](https://github.com/BitterSecurity/Decepticon/pull/2105); [issue #2034](https://github.com/BitterSecurity/Decepticon/issues/2034)).
 - Proposed preservation and validation of published v2.2.2 store Item slot fields during checkpoint preflight; nonempty stores still refuse migration before target writes ([PR #2095](https://github.com/BitterSecurity/Decepticon/pull/2095); [issue #2034](https://github.com/BitterSecurity/Decepticon/issues/2034)).
 - Changelog sync review for the protected status-convergence rule and correction of merged #2091 ([PR #2092](https://github.com/BitterSecurity/Decepticon/pull/2092)).
 - Merged mechanical synchronization of four already-merged PR statuses in this version history; no product behavior or release status changes ([PR #2091](https://github.com/BitterSecurity/Decepticon/pull/2091)).
