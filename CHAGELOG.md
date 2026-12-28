@@ -17,6 +17,7 @@ dated version section and add a comparison link.
 
 ## [Unreleased]
 
+- Proposed Rust agent server parity with Python for approval, engagement scope and model-call rules: netmask and IPv6 URL exclusions are enforced in sandbox policies, report tools require an engagement, and per-model request parameters and provider errors follow Python ([PR #2114](https://github.com/BitterSecurity/Decepticon/pull/2114)).
 - Proposed preservation and validation of published v2.2.2 store Item slot fields during checkpoint preflight; nonempty stores still refuse migration before target writes ([PR #2095](https://github.com/BitterSecurity/Decepticon/pull/2095); [issue #2034](https://github.com/BitterSecurity/Decepticon/issues/2034)).
 - Changelog sync review for the protected status-convergence rule and correction of merged #2091 ([PR #2092](https://github.com/BitterSecurity/Decepticon/pull/2092)).
 - Merged mechanical synchronization of four already-merged PR statuses in this version history; no product behavior or release status changes ([PR #2091](https://github.com/BitterSecurity/Decepticon/pull/2091)).
