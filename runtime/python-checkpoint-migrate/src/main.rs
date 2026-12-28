@@ -1058,14 +1058,14 @@ fn write_receipt(target: &TargetDb, files: &[SourceFile], items: &[DecodedItem])
             .await.map_err(io::Error::other)?;
         tokio::spawn(async move { let _ = connection.await; });
         let transaction = client.transaction().await.map_err(io::Error::other)?;
-        transaction.batch_execute("CREATE TABLE decepticon_python_migration_receipt (id integer PRIMARY KEY CHECK (id = 1), format_version integer NOT NULL CHECK (format_version = 1), source_files jsonb NOT NULL); CREATE TABLE decepticon_python_migration_store_item (prefix text NOT NULL, key text NOT NULL, value jsonb NOT NULL, created_at timestamptz NOT NULL, updated_at timestamptz NOT NULL, PRIMARY KEY (prefix, key))")
+        transaction.batch_execute("CREATE TABLE public.decepticon_python_migration_receipt (id integer PRIMARY KEY CHECK (id = 1), format_version integer NOT NULL CHECK (format_version = 1), source_files jsonb NOT NULL); CREATE TABLE public.decepticon_python_migration_store_item (prefix text NOT NULL, key text NOT NULL, value jsonb NOT NULL, created_at timestamptz NOT NULL, updated_at timestamptz NOT NULL, PRIMARY KEY (prefix, key))")
             .await.map_err(io::Error::other)?;
         for item in items {
             let prefix = item.namespace.join(".");
-            transaction.execute("INSERT INTO decepticon_python_migration_store_item (prefix, key, value, created_at, updated_at) VALUES ($1, $2, $3, $4::text::timestamptz, $5::text::timestamptz)",
+            transaction.execute("INSERT INTO public.decepticon_python_migration_store_item (prefix, key, value, created_at, updated_at) VALUES ($1, $2, $3, $4::text::timestamptz, $5::text::timestamptz)",
                 &[&prefix, &item.key, &Value::Object(item.value.clone()), &item.created_at, &item.updated_at]).await.map_err(io::Error::other)?;
         }
-        transaction.execute("INSERT INTO decepticon_python_migration_receipt (id, format_version, source_files) VALUES (1, 1, $1)", &[&body])
+        transaction.execute("INSERT INTO public.decepticon_python_migration_receipt (id, format_version, source_files) VALUES (1, 1, $1)", &[&body])
             .await.map_err(io::Error::other)?;
         transaction.commit().await.map_err(io::Error::other)?;
         Ok(())
@@ -1080,7 +1080,7 @@ fn read_receipt(target: &TargetDb) -> io::Result<Vec<SourceFile>> {
         let (client, connection) = tokio_postgres::connect(&target.uri, tokio_postgres::NoTls)
             .await.map_err(io::Error::other)?;
         tokio::spawn(async move { let _ = connection.await; });
-        let row = client.query_opt("SELECT source_files FROM decepticon_python_migration_receipt WHERE id = 1 AND format_version = 1", &[])
+        let row = client.query_opt("SELECT source_files FROM public.decepticon_python_migration_receipt WHERE id = 1 AND format_version = 1", &[])
             .await.map_err(|_| io::Error::other("migration receipt is missing or unreadable"))?
             .ok_or_else(|| io::Error::other("migration receipt is missing"))?;
         let body: Value = row.get(0);
@@ -3221,7 +3221,7 @@ async fn verify_imported_items(
     }
     let row = client
         .query_one(
-            "SELECT count(*) FROM decepticon_python_migration_store_item",
+            "SELECT count(*) FROM public.decepticon_python_migration_store_item",
             &[],
         )
         .await
@@ -3235,7 +3235,7 @@ async fn verify_imported_items(
     for item in items {
         let prefix = item.namespace.join(".");
         let row = client.query_opt(
-            "SELECT value, created_at = $3::text::timestamptz, updated_at = $4::text::timestamptz FROM decepticon_python_migration_store_item WHERE prefix=$1 AND key=$2",
+            "SELECT value, created_at = $3::text::timestamptz, updated_at = $4::text::timestamptz FROM public.decepticon_python_migration_store_item WHERE prefix=$1 AND key=$2",
             &[&prefix, &item.key, &item.created_at, &item.updated_at],
         ).await.map_err(io::Error::other)?
             .ok_or_else(|| io::Error::other("imported Item baseline row is missing"))?;
@@ -3954,6 +3954,44 @@ mod tests {
                     .unwrap()
                     .is_none()
             );
+        });
+    }
+
+    /// Isolates this helper's receipt/baseline SQL from Quantum's own schema setup.
+    #[test]
+    #[ignore]
+    fn disposable_public_item_receipt_ignores_shadow_search_path() {
+        let uri = std::env::var("DECEPTICON_ITEM_SEARCH_PATH_PROOF_URI").expect(
+            "set DECEPTICON_ITEM_SEARCH_PATH_PROOF_URI to a disposable shadow-schema clone",
+        );
+        let target = super::TargetDb {
+            uri: uri.clone(),
+            name: "search-path-proof".into(),
+        };
+        assert_eq!(super::read_receipt(&target).unwrap().len(), 7);
+        let source = include_bytes!("../tests/fixtures/v222_item_store_protocol2.pckl");
+        let items = decode_store_items(&unpickle(source).unwrap()).unwrap();
+        let rt = tokio::runtime::Builder::new_current_thread()
+            .enable_all()
+            .build()
+            .unwrap();
+        rt.block_on(async {
+            let (client, connection) = tokio_postgres::connect(&uri, tokio_postgres::NoTls)
+                .await
+                .unwrap();
+            tokio::spawn(async move {
+                let _ = connection.await;
+            });
+            let shadow_version: i32 = client
+                .query_one(
+                    "SELECT format_version FROM decepticon_python_migration_receipt",
+                    &[],
+                )
+                .await
+                .unwrap()
+                .get(0);
+            assert_eq!(shadow_version, 9);
+            super::verify_imported_items(&client, &items).await.unwrap();
         });
     }
 
