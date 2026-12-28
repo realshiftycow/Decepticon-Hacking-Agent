@@ -887,6 +887,7 @@ fn parse_json(text: &str) -> Result<Json, String> {
     let mut parser = Parser {
         bytes: text.as_bytes(),
         index: 0,
+        depth: 0,
     };
     parser.skip_ws();
     let value = parser.parse_value()?;
@@ -900,6 +901,7 @@ fn parse_json(text: &str) -> Result<Json, String> {
 struct Parser<'a> {
     bytes: &'a [u8],
     index: usize,
+    depth: usize,
 }
 
 impl Parser<'_> {
@@ -935,11 +937,24 @@ impl Parser<'_> {
                 self.parse_literal(b"-Infinity", Json::NegInf)
             }
             Some(b'"') => Ok(Json::String(self.parse_string()?)),
-            Some(b'[') => self.parse_array(),
-            Some(b'{') => self.parse_object(),
+            Some(open @ (b'[' | b'{')) => self.parse_nested(open),
             Some(b'-' | b'0'..=b'9') => self.parse_number(),
             Some(_) | None => Err(self.error("Expecting value")),
         }
+    }
+
+    fn parse_nested(&mut self, open: u8) -> Result<Json, String> {
+        self.depth += 1;
+        if self.depth > crate::python_tool::MAX_JSON_DEPTH {
+            return Err(self.error("maximum recursion depth exceeded"));
+        }
+        let value = if open == b'[' {
+            self.parse_array()
+        } else {
+            self.parse_object()
+        };
+        self.depth -= 1;
+        value
     }
 
     fn starts_with(&self, token: &[u8]) -> bool {
@@ -1731,5 +1746,14 @@ mod tests {
             );
             assert!(text.contains("\"format\": \"jwt\""), "{text}");
         }
+    }
+
+    #[test]
+    fn json_nesting_is_limited() {
+        let limit = crate::python_tool::MAX_JSON_DEPTH;
+        let nested = |depth: usize| "[".repeat(depth) + &"]".repeat(depth);
+        assert!(parse_json(&nested(limit)).is_ok());
+        assert!(parse_json(&nested(limit + 1)).is_err());
+        assert!(parse_json(&"{\"a\":".repeat(200_000)).is_err());
     }
 }

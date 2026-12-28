@@ -97,6 +97,39 @@ impl Json {
             Json::Object(_) => "dict",
         }
     }
+
+    /// Convert to a serde value for callers that analyse parsed JSON.
+    /// Non-finite floats (`NaN`/`Infinity`/`-Infinity`, which Python's
+    /// `json.loads` accepts but serde cannot represent) map to `null`.
+    pub(crate) fn to_value(&self) -> Value {
+        match self {
+            Json::Null | Json::NaN | Json::Inf | Json::NegInf => Value::Null,
+            Json::Bool(flag) => Value::Bool(*flag),
+            Json::Int(digits) => digits
+                .parse::<i64>()
+                .map(Value::from)
+                .or_else(|_| digits.parse::<f64>().map(Value::from))
+                .unwrap_or(Value::Null),
+            Json::Float(number) => {
+                serde_json::Number::from_f64(*number).map_or(Value::Null, Value::Number)
+            }
+            Json::String(text) => Value::String(text.clone()),
+            Json::Array(items) => Value::Array(items.iter().map(Json::to_value).collect()),
+            Json::Object(fields) => Value::Object(
+                fields
+                    .iter()
+                    .map(|(key, value)| (key.clone(), value.to_value()))
+                    .collect(),
+            ),
+        }
+    }
+}
+
+/// Parse `text` as Python's `json.loads` does, returning a serde value or the
+/// exact `JSONDecodeError` message string Python would raise. Shared with the
+/// ADCS tool, which embeds that message verbatim.
+pub(crate) fn parse_python_json(text: &str) -> Result<Value, String> {
+    parse_json(text).map(|value| value.to_value())
 }
 
 pub fn create_finding(
@@ -1626,6 +1659,7 @@ fn parse_json(text: &str) -> Result<Json, String> {
     let mut parser = Parser {
         bytes: text.as_bytes(),
         index: 0,
+        depth: 0,
         source: text,
     };
     parser.skip_ws();
@@ -1640,6 +1674,7 @@ fn parse_json(text: &str) -> Result<Json, String> {
 struct Parser<'a> {
     bytes: &'a [u8],
     index: usize,
+    depth: usize,
     source: &'a str,
 }
 
@@ -1680,12 +1715,25 @@ impl Parser<'_> {
                 self.parse_literal(b"-Infinity", Json::NegInf)
             }
             Some(b'"') => Ok(Json::String(self.parse_string()?)),
-            Some(b'[') => self.parse_array(),
-            Some(b'{') => self.parse_object(),
+            Some(open @ (b'[' | b'{')) => self.parse_nested(open),
             Some(b'-' | b'0'..=b'9') => self.parse_number(),
             Some(_) => Err(self.error("Expecting value")),
             None => Err(self.error("Expecting value")),
         }
+    }
+
+    fn parse_nested(&mut self, open: u8) -> Result<Json, String> {
+        self.depth += 1;
+        if self.depth > crate::python_tool::MAX_JSON_DEPTH {
+            return Err(self.error("maximum recursion depth exceeded"));
+        }
+        let value = if open == b'[' {
+            self.parse_array()
+        } else {
+            self.parse_object()
+        };
+        self.depth -= 1;
+        value
     }
 
     fn starts_with(&self, token: &[u8]) -> bool {
@@ -2718,5 +2766,16 @@ mod tests {
             .unwrap(),
             get_finding(workspace.path(), "vuln-0001").unwrap()
         );
+    }
+
+    #[test]
+    fn json_nesting_is_limited() {
+        let limit = crate::python_tool::MAX_JSON_DEPTH;
+        let nested = |depth: usize| "[".repeat(depth) + &"]".repeat(depth);
+        assert!(parse_json(&nested(limit)).is_ok());
+        assert!(parse_json(&nested(limit + 1)).is_err());
+        assert!(parse_json(&"{\"a\":".repeat(200_000)).is_err());
+        let siblings = format!("[{}]", vec!["[]"; limit + 1].join(","));
+        assert!(parse_json(&siblings).is_ok());
     }
 }

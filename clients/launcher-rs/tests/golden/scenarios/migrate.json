@@ -1,0 +1,2123 @@
+[
+ {
+  "setup": {
+   "name": "migrate nothing",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n\nesac\n"
+   }
+  },
+  "result": {
+   "code": 0,
+   "stdout": "",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_postgres_data --format {{.Name}}\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate without a terminal",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 run decepticon migrate in an interactive terminal\n",
+   "stderr": "",
+   "changes": {
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate after a no",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-declined-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n\nesac\n"
+   }
+  },
+  "result": {
+   "code": 0,
+   "stdout": "",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_postgres_data --format {{.Name}}\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate without a container runtime",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot inspect Python checkpoint volume: container runtime unavailable\n",
+   "stderr": "",
+   "changes": {
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate with damaged answers",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{broken",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 decode migration acknowledgments: invalid character 'b' looking for beginning of object key string\n",
+   "stderr": "",
+   "changes": {},
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate with an odd answer",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"a\":1}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 decode migration acknowledgments: json: cannot unmarshal number into Go struct field .a of type string\n",
+   "stderr": "",
+   "changes": {},
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate with a null answer",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"a\":null}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 decode migration acknowledgments: invalid status\n",
+   "stderr": "",
+   "changes": {},
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate an incomplete store",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}",
+    "home/.decepticon/langgraph_data/.langgraph_ops.pckl": "ops"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 incomplete Python checkpoint store $ROOT/home/.decepticon/langgraph_data\n",
+   "stderr": "",
+   "changes": {
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate a store that is a file",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api": "file"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 read Python checkpoint store $ROOT/home/.decepticon/.langgraph_api: open $ROOT/home/.decepticon/.langgraph_api: not a directory\n",
+   "stderr": "",
+   "changes": {
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate a missing store",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n\nesac\n"
+   },
+   "env": {
+    "DECEPTICON_PYTHON_CHECKPOINT_SOURCE": "$ROOT/none"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 Python checkpoint source $ROOT/none does not exist\n",
+   "stderr": "",
+   "changes": {
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate a volume",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n'volume ls'*) echo decepticon_langgraph_data;;\nrun*) echo found;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 run decepticon migrate in an interactive terminal\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker run --rm -v decepticon_langgraph_data:/store:ro alpine:3.20 sh -c set -eu\nroot=\"$1\"\nnested=$(find \"$root\" -mindepth 1 -maxdepth 1 -name .langgraph_api -print)\nfor d in \"$root\" \"$nested\"; do\n  [ -n \"$d\" ] || continue\n  ops=$(cd \"$d\" && find . -mindepth 1 -maxdepth 1 -name .langgraph_ops.pckl -print)\n  shard=$(cd \"$d\" && find . -mindepth 1 -maxdepth 1 -name '.langgraph_checkpoint.*.pckl' -print)\n  if [ -n \"$ops\" ] && [ -n \"$shard\" ]; then echo found; exit 0; fi\n  if [ -n \"$ops\" ] || [ -n \"$shard\" ]; then echo incomplete; exit 0; fi\ndone\necho absent probe /store\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate an unreadable volume",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n'volume ls'*) echo decepticon_langgraph_data;;\nrun*) echo no; exit 4;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 read Python checkpoint volume: exit status 4\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker run --rm -v decepticon_langgraph_data:/store:ro alpine:3.20 sh -c set -eu\nroot=\"$1\"\nnested=$(find \"$root\" -mindepth 1 -maxdepth 1 -name .langgraph_api -print)\nfor d in \"$root\" \"$nested\"; do\n  [ -n \"$d\" ] || continue\n  ops=$(cd \"$d\" && find . -mindepth 1 -maxdepth 1 -name .langgraph_ops.pckl -print)\n  shard=$(cd \"$d\" && find . -mindepth 1 -maxdepth 1 -name '.langgraph_checkpoint.*.pckl' -print)\n  if [ -n \"$ops\" ] && [ -n \"$shard\" ]; then echo found; exit 0; fi\n  if [ -n \"$ops\" ] || [ -n \"$shard\" ]; then echo incomplete; exit 0; fi\ndone\necho absent probe /store\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate an odd volume",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n'volume ls'*) echo decepticon_langgraph_data;;\nrun*) echo what;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 unexpected Python checkpoint volume inspection result\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker run --rm -v decepticon_langgraph_data:/store:ro alpine:3.20 sh -c set -eu\nroot=\"$1\"\nnested=$(find \"$root\" -mindepth 1 -maxdepth 1 -name .langgraph_api -print)\nfor d in \"$root\" \"$nested\"; do\n  [ -n \"$d\" ] || continue\n  ops=$(cd \"$d\" && find . -mindepth 1 -maxdepth 1 -name .langgraph_ops.pckl -print)\n  shard=$(cd \"$d\" && find . -mindepth 1 -maxdepth 1 -name '.langgraph_checkpoint.*.pckl' -print)\n  if [ -n \"$ops\" ] && [ -n \"$shard\" ]; then echo found; exit 0; fi\n  if [ -n \"$ops\" ] || [ -n \"$shard\" ]; then echo incomplete; exit 0; fi\ndone\necho absent probe /store\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate when volumes cannot be listed",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n'volume ls'*) exit 1;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 inspect Python checkpoint volume: exit status 1\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate again without the original",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 original Python checkpoint store is unavailable; migrated acknowledgment is not sufficient\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate again while the original is in use",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n'ps '*) echo a;;\ninspect*) echo '[{\"Type\":\"bind\",\"Source\":\"$ROOT/home\"}]';;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 Python checkpoint source is mounted by a running container; stop the legacy writer before decepticon migrate\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker inspect --format {{json .Mounts}} a\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate again with an odd container",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n'ps '*) echo a;;\ninspect*) echo '{}';;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 decode running container mounts: json: cannot unmarshal object into Go value of type []migrate.dockerSourceMount\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker inspect --format {{json .Mounts}} a\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate again with a mount that is gone",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n'ps '*) echo a;;\ninspect*) echo '[{\"Type\":\"bind\",\"Source\":\"$ROOT/none\"}]';;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 resolve Python checkpoint source and running mount: lstat $ROOT/none: no such file or directory\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker inspect --format {{json .Mounts}} a\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate again with a volume that is elsewhere",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n'ps '*) echo a;;\ninspect*) echo '[{\"Type\":\"volume\",\"Name\":\"x\",\"Source\":\"\"}]';;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 resolve Python checkpoint source and running mount: Rel: can't make $ROOT/home/.decepticon/.langgraph_api relative to \n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker inspect --format {{json .Mounts}} a\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate again without Postgres",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\nstart*) exit 1;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: postgres Compose file is unavailable: stat $ROOT/home/.decepticon/docker-compose.yml: no such file or directory\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate again with a Postgres that does not start",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*' up '*) echo broken; exit 3;;\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' ''\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: start postgres: exit status 3: broken\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env up -d postgres\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate again with a bad port",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\nPOSTGRES_PORT=x\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: invalid POSTGRES_PORT \"x\"\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "migrate a volume with a named program",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n'volume ls'*) echo decepticon_langgraph_data;;\nrun*) echo found;;\nesac\n"
+   },
+   "env": {
+    "PYTHON_CHECKPOINT_MIGRATE": "/none"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 external Python checkpoint migrator cannot read a Docker volume; use the container helper\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker run --rm -v decepticon_langgraph_data:/store:ro alpine:3.20 sh -c set -eu\nroot=\"$1\"\nnested=$(find \"$root\" -mindepth 1 -maxdepth 1 -name .langgraph_api -print)\nfor d in \"$root\" \"$nested\"; do\n  [ -n \"$d\" ] || continue\n  ops=$(cd \"$d\" && find . -mindepth 1 -maxdepth 1 -name .langgraph_ops.pckl -print)\n  shard=$(cd \"$d\" && find . -mindepth 1 -maxdepth 1 -name '.langgraph_checkpoint.*.pckl' -print)\n  if [ -n \"$ops\" ] && [ -n \"$shard\" ]; then echo found; exit 0; fi\n  if [ -n \"$ops\" ] || [ -n \"$shard\" ]; then echo incomplete; exit 0; fi\ndone\necho absent probe /store\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "attach before a decision",
+   "args": [
+    "attach",
+    "eng"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n",
+    "home/.decepticon/workspace/eng/note.txt": "x"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n'compose version') ;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u25cf Attaching to engagement eng\u2026\n\u25cf [1/5] Configuration \u00b7 checking credentials and settings\n\u25cf Added 36 new config key(s) to .env: OPENAI_API_KEY, GEMINI_API_KEY, MINIMAX_API_KEY, OPENROUTER_API_KEY, NVIDIA_API_KEY, DEEPSEEK_API_KEY, XAI_API_KEY, MISTRAL_API_KEY, +28 more (backup at $ROOT/home/.decepticon/.env.bak)\n\u2717 existing Python checkpoints need an upgrade choice; run decepticon migrate\n",
+   "stderr": "",
+   "changes": {
+    "home/.decepticon/.env": "600 DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n\n# --- Backfilled by `decepticon start` (new keys from this release) ---\nOPENAI_API_KEY=your-openai-key-here\nGEMINI_API_KEY=your-gemini-key-here\nMINIMAX_API_KEY=your-minimax-key-here\nOPENROUTER_API_KEY=your-openrouter-key-here\nNVIDIA_API_KEY=your-nvidia-key-here\nDEEPSEEK_API_KEY=your-deepseek-key-here\nXAI_API_KEY=your-xai-key-here\nMISTRAL_API_KEY=your-mistral-key-here\nGROQ_API_KEY=your-groq-key-here\nTOGETHER_API_KEY=your-together-key-here\nFIREWORKS_API_KEY=your-fireworks-key-here\nCOHERE_API_KEY=your-cohere-key-here\nMOONSHOT_API_KEY=your-moonshot-key-here\nZAI_API_KEY=your-zai-key-here\nDASHSCOPE_API_KEY=your-dashscope-key-here\nGITHUB_TOKEN=your-github-token-here\nAWS_ACCESS_KEY_ID=your-aws-access-key-here\nAWS_SECRET_ACCESS_KEY=your-aws-secret-key-here\nAWS_REGION=us-east-1\nAWS_REGION_NAME=us-east-1\nGOOGLE_APPLICATION_CREDENTIALS=your-gcp-service-account-path-here\nVERTEXAI_PROJECT=your-gcp-project-id-here\nVERTEXAI_LOCATION=us-central1\nAZURE_API_KEY=your-azure-key-here\nAZURE_API_BASE=your-azure-endpoint-here\nAZURE_API_VERSION=2024-08-01-preview\nDECEPTICON_QUANTUM_API_TOKEN=\nDECEPTICON_AUTH_CLAUDE_CODE=false\nDECEPTICON_AUTH_CHATGPT=false\nBENCHMARK_MODE=\nLANGSMITH_TRACING=false\nLANGSMITH_API_KEY=your-langsmith-key-here\nLANGSMITH_PROJECT=decepticon\nDECEPTICON_TELEMETRY=basic\nDECEPTICON_TELEMETRY_ENDPOINT=https://decepticon-telemetry-gateway.purpleailab.workers.dev/v1/telemetry\nDECEPTICON_LANGUAGE=en\n",
+    "home/.decepticon/.env.bak": "600 DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "attach with damaged answers",
+   "args": [
+    "attach",
+    "eng"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"null}",
+    "home/.decepticon/docker-compose.yml": "services: {}\n",
+    "home/.decepticon/workspace/eng/note.txt": "x"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n'compose version') ;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u25cf Attaching to engagement eng\u2026\n\u25cf [1/5] Configuration \u00b7 checking credentials and settings\n\u2717 decode migration acknowledgments: invalid character 'n' after object key:value pair\n",
+   "stderr": "",
+   "changes": {},
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres without a Compose file",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: postgres Compose file is unavailable: stat $ROOT/home/.decepticon/docker-compose.yml: no such file or directory\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres when Compose cannot be read",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) echo bad >&2; exit 15\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: render postgres Compose storage: exit status 15\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with an odd Compose answer",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' 'nonsense'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: decode postgres Compose storage: invalid character 'o' in literal null (expecting 'u')\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with an odd Compose mount",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": 5}]}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: decode postgres Compose storage: json: cannot unmarshal number into Go struct field .services.postgres.volumes.0.type of type string\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres without a data mount",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: missing or unsupported postgres data mount type \"\"\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with a tmpfs data mount",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"tmpfs\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: missing or unsupported postgres data mount type \"tmpfs\"\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with two data mounts",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"bind\", \"source\": \"/a\", \"target\": \"/var/lib/postgresql/data\"}, {\"type\": \"bind\", \"source\": \"/b\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: multiple postgres data mounts in Compose configuration\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with an unnamed volume",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: postgres data volume name is unavailable\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with a missing bind path",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"bind\", \"source\": \"$ROOT/none\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: postgres data bind path is missing or contains a symlink\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres when containers cannot be listed",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) exit 6\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: inspect postgres Compose service: exit status 6\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with two containers",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc\ndef'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: multiple postgres Compose containers; review storage before migration\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres when settings cannot be hashed",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) exit 7\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: render postgres Compose configuration: exit status 7\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --hash postgres\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with an odd hash",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abc'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: cannot verify postgres Compose configuration hash\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --hash postgres\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with a hash that is not hex",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaz'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: invalid postgres Compose configuration hash: encoding/hex: invalid byte: U+007A 'z'\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --hash postgres\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres when the container cannot be inspected",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') exit 8\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: inspect postgres container: exit status 8\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --hash postgres\ndocker inspect abc\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with an odd container",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '{}'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: cannot verify postgres container identity\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --hash postgres\ndocker inspect abc\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with changed settings",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n",
+    "home/.decepticon/docker-compose.override.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: postgres Compose configuration changed; review existing database storage before migration\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env -f $ROOT/home/.decepticon/docker-compose.override.yml config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env -f $ROOT/home/.decepticon/docker-compose.override.yml ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env -f $ROOT/home/.decepticon/docker-compose.override.yml config --hash postgres\ndocker inspect abc\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with another volume",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"mine\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: postgres data volume changed; review existing storage before migration\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --hash postgres\ndocker inspect abc\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with a bind that was a volume",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"bind\", \"source\": \"$ROOT/home\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: postgres data mount type changed; review existing storage before migration\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --hash postgres\ndocker inspect abc\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with another bind",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"bind\", \"source\": \"$ROOT/home\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"bind\", \"Source\": \"$ROOT/bin\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: postgres data bind path cannot be verified against the existing container\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --hash postgres\ndocker inspect abc\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with a container that holds two mounts",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"bind\", \"Source\": \"/a\", \"Destination\": \"/var/lib/postgresql/data\"}, {\"Type\": \"bind\", \"Source\": \"/b\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: multiple postgres data mounts on existing container\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --hash postgres\ndocker inspect abc\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with another port",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5433\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: postgres Compose container does not expose the configured loopback port\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --hash postgres\ndocker inspect abc\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with a public address",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"192.0.2.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: postgres Compose container does not expose the configured loopback port\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --hash postgres\ndocker inspect abc\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with a running container without its port",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": true}, \"NetworkSettings\": {\"Ports\": {\"5432/tcp\": null}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: postgres Compose container does not expose the configured loopback port\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --hash postgres\ndocker inspect abc\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with a container that does not start",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n'start abc') echo refused; exit 4;;\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: start postgres: exit status 4: refused\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --hash postgres\ndocker inspect abc\ndocker start abc\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with a bind that does not start",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n'start abc') echo refused; exit 4;;\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"bind\", \"source\": \"$ROOT/home/\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"::ffff:127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"bind\", \"Source\": \"$ROOT/home\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: start postgres: exit status 4: refused\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --hash postgres\ndocker inspect abc\ndocker start abc\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with a container that stops at once",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' 'abc'\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"0.0.0.0\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: postgres Compose container did not remain running\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --hash postgres\ndocker inspect abc\ndocker start abc\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --hash postgres\ndocker inspect abc\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with a leftover volume",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n'volume ls'*) printf 'x\\ndecepticon_postgres_data\\n';;\n'volume inspect'*) echo '[{\"Name\":\"decepticon_postgres_data\"}]';;\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"mine\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' ''\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: existing default postgres data volume \"decepticon_postgres_data\" is not configured; review storage before migration\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker volume ls --format {{.Name}}\ndocker volume inspect decepticon_postgres_data\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with a leftover volume that is odd",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n'volume ls'*) echo decepticon_postgres_data;;\n'volume inspect'*) echo '[]';;\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"mine\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' ''\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: cannot verify existing postgres data volume\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker volume ls --format {{.Name}}\ndocker volume inspect decepticon_postgres_data\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with a leftover volume that cannot be read",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n'volume ls'*) echo decepticon_postgres_data;;\n'volume inspect'*) exit 9;;\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"mine\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' ''\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: verify existing postgres data volume: exit status 9\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker volume ls --format {{.Name}}\ndocker volume inspect decepticon_postgres_data\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres when volumes cannot be listed",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n'volume ls'*) exit 10;;\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"mine\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' ''\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: list postgres data volumes: exit status 10\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker volume ls --format {{.Name}}\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with new storage that does not start",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n",
+    "home/.decepticon/docker-compose.override.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*' up '*) echo broken; exit 3;;\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"mine\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' ''\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: start postgres: exit status 3: broken\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env -f $ROOT/home/.decepticon/docker-compose.override.yml config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env -f $ROOT/home/.decepticon/docker-compose.override.yml ps -a -q postgres\ndocker volume ls --format {{.Name}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env -f $ROOT/home/.decepticon/docker-compose.override.yml up -d postgres\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "start Postgres with a container that never appears",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\",\"python-checkpoint-migrate-2026-12\":\"acked\"}",
+    "home/.decepticon/.langgraph_api/.langgraph_ops.pckl": "ops",
+    "home/.decepticon/.langgraph_api/.langgraph_checkpoint.1.pckl": "one",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"x\", \"target\": \"/x\"}, {\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n*'config --hash postgres'*) printf '%s\n' 'postgres abababababababababababababababababababababababababababababababab'\n;;\n*'ps -a -q postgres'*) printf '%s\n' ''\n;;\n'inspect abc') printf '%s\n' '[{\"Config\": {\"Labels\": {\"com.docker.compose.config-hash\": \"abababababababababababababababababababababababababababababababab\"}}, \"HostConfig\": {\"PortBindings\": {\"5432/tcp\": [{\"HostIp\": \"127.0.0.1\", \"HostPort\": \"5432\"}]}}, \"State\": {\"Running\": false}, \"NetworkSettings\": {\"Ports\": {}}, \"Mounts\": [{\"Type\": \"volume\", \"Name\": \"decepticon_postgres_data\", \"Source\": \"/v\", \"Destination\": \"/var/lib/postgresql/data\"}]}]'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot verify migrated Quantum checkpoints: cannot verify started postgres Compose container\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker ps --format {{.ID}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env up -d postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "look for a database with a default volume",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n'volume ls --filter name=decepticon_postgres_data '*) echo decepticon_postgres_data; echo decepticon_postgres_data2;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot inspect Quantum migration marker: cannot verify started postgres Compose container\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker volume ls --filter name=decepticon_postgres_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env up -d postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "look for a database with a longer volume name",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n'volume ls'*) echo decepticon_postgres_data2;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 0,
+   "stdout": "",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker volume ls --filter name=decepticon_postgres_data --format {{.Name}}\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "look for a database when volumes cannot be listed",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n'volume ls --filter name=decepticon_postgres_data '*) echo no; exit 4;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 inspect existing Postgres volume: exit status 4: no\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker volume ls --filter name=decepticon_postgres_data --format {{.Name}}\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "look for a database with a leftover volume and no Compose file",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n'volume ls --filter name=decepticon_postgres_data '*) echo decepticon_postgres_data; echo decepticon_postgres_data2;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot inspect Quantum migration marker: postgres Compose file is unavailable: stat $ROOT/home/.decepticon/docker-compose.yml: no such file or directory\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_postgres_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "look for a database with a Compose override",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\nesac\n"
+   },
+   "env": {
+    "COMPOSE_FILE": "other.yml"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot infer Quantum target absence with COMPOSE_FILE override; start the configured Postgres service and retry\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "look for a database when storage cannot be read",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) exit 5;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 render postgres Compose storage: exit status 5\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "look for a database with a named volume",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"d\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"d\": {\"name\": \"mine\"}}}'\n;;\n'volume ls --filter name=mine '*) echo mine; echo mine2;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot inspect Quantum migration marker: cannot verify started postgres Compose container\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker volume ls --filter name=mine --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker volume ls --format {{.Name}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env up -d postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "look for a database without the named volume",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"d\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"d\": {\"name\": \"mine\"}}}'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 0,
+   "stdout": "",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker volume ls --filter name=mine --format {{.Name}}\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "look for a database with a stopped container",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"d\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"d\": {\"name\": \"mine\"}}}'\n;;\n*'ps -a -q postgres'*) echo abc;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot inspect Quantum migration marker: cannot verify postgres Compose configuration hash\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --hash postgres\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "look for a database with two containers",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"d\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"d\": {\"name\": \"mine\"}}}'\n;;\n*'ps -a -q postgres'*) echo abc; echo def;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 multiple configured Postgres containers; review storage before starting\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "look for a database when containers cannot be listed",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"d\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"d\": {\"name\": \"mine\"}}}'\n;;\n*'ps -a -q postgres'*) exit 6;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 inspect configured Postgres container: exit status 6\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "look for a database with an empty bind",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"bind\", \"source\": \"$ROOT/data\", \"target\": \"/var/lib/postgresql/data\"}]}}}'\n;;\nesac\n"
+   },
+   "dirs": [
+    "data"
+   ]
+  },
+  "result": {
+   "code": 0,
+   "stdout": "",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "look for a database with a filled bind",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"bind\", \"source\": \"$ROOT/home\", \"target\": \"/var/lib/postgresql/data\"}]}}}'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot inspect Quantum migration marker: cannot verify started postgres Compose container\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker volume ls --format {{.Name}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env up -d postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "look for a database with a missing bind",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"bind\", \"source\": \"$ROOT/none\", \"target\": \"/var/lib/postgresql/data\"}]}}}'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 postgres data bind path is missing or contains a symlink\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "look for a database with a bind that is a file",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"bind\", \"source\": \"$ROOT/home/.decepticon/.env\", \"target\": \"/var/lib/postgresql/data\"}]}}}'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 inspect configured Postgres bind storage: open $ROOT/home/.decepticon/.env: not a directory\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "look for a database after an old decline",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\": \"acked\", \"python-checkpoint-migrate-declined-2026-12\": \"acked\"}",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 0,
+   "stdout": "",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker volume ls --filter name=decepticon_postgres_data --format {{.Name}}\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "look for a database after an old decline with a volume",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\": \"acked\", \"python-checkpoint-migrate-declined-2026-12\": \"acked\"}",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n'volume ls --filter name=decepticon_postgres_data '*) echo decepticon_postgres_data; echo decepticon_postgres_data2;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot inspect Quantum migration marker: cannot verify started postgres Compose container\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker volume ls --filter name=decepticon_postgres_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env up -d postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "look for a database after a bound decline without its volume",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\": \"acked\", \"python-checkpoint-migrate-declined-2026-12\": \"acked\", \"python-checkpoint-declined-target-2026-12:1:absent:2\": \"acked\"}",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 Quantum target storage recorded at the decline is unavailable; restore it before starting\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker volume ls --filter name=decepticon_postgres_data --format {{.Name}}\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "look for a database after a bound decline with a volume",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\": \"acked\", \"python-checkpoint-migrate-declined-2026-12\": \"acked\", \"python-checkpoint-declined-target-2026-12:1:absent:2\": \"acked\"}",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\n'volume ls --filter name=decepticon_postgres_data '*) echo decepticon_postgres_data; echo decepticon_postgres_data2;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 cannot inspect Quantum migration marker: cannot verify started postgres Compose container\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker volume ls --filter name=decepticon_postgres_data --format {{.Name}}\ndocker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env config --format json\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env up -d postgres\ndocker compose -p decepticon -f $ROOT/home/.decepticon/docker-compose.yml --env-file $ROOT/home/.decepticon/.env ps -a -q postgres\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "look for a database with a bad port",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\nPOSTGRES_PORT=x\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}",
+    "home/.decepticon/docker-compose.yml": "services: {}\n"
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 invalid POSTGRES_PORT \"x\"\n",
+   "stderr": "",
+   "changes": {
+    "calls": "644 docker info\ndocker version --format {{.Server.Version}}\ndocker --version\ndocker info --format {{.SecurityOptions}}\ndocker volume ls --filter name=decepticon_langgraph_data --format {{.Name}}\n",
+    "home/.decepticon/.python-checkpoint-migration.lock": "600 "
+   },
+   "requests": []
+  }
+ },
+ {
+  "setup": {
+   "name": "look for a database with a lock that is a link target",
+   "args": [
+    "migrate"
+   ],
+   "files": {
+    "home/.decepticon/.env": "DECEPTICON_AUTH_PRIORITY=anthropic_api\nDECEPTICON_MODEL_PROFILE=eco\nANTHROPIC_API_KEY=sk-ant-api03-AbCdEfGhIjKlMnOpQrStUvWxYz0123456789\nLITELLM_MASTER_KEY=sk-9f2c1a7b3d5e\nLITELLM_SALT_KEY=sk-salt-7c6b5a4d3e2f\nPOSTGRES_PASSWORD=x9k2m4p7q1\nNEO4J_PASSWORD=n8v7c6x5z4\nBHCE_POSTGRES_PASSWORD=x\nBHCE_NEO4J_PASSWORD=x\nBHCE_DEFAULT_ADMIN_PASSWORD=x\nBHCE_JWT_SIGNING_KEY=x\nLANGGRAPH_PORT=$PORT\nAUTO_UPDATE=false\n",
+    "home/.decepticon/.migrations.json": "{\"telemetry-policy-2026-12\":\"acked\"}",
+    "home/.decepticon/docker-compose.yml": "services: {}\n",
+    "home/.decepticon/.python-checkpoint-migration.lock/x": ""
+   },
+   "bin": {
+    "docker": "#!/bin/sh\nprintf 'docker %s\\n' \"$*\" >> \"$ROOT/calls\"\ncase \"$*\" in\n*'config --format json'*) printf '%s\\n' '{\"services\": {\"postgres\": {\"volumes\": [{\"type\": \"volume\", \"source\": \"postgres_data\", \"target\": \"/var/lib/postgresql/data\"}]}}, \"volumes\": {\"postgres_data\": {\"name\": \"decepticon_postgres_data\"}}}'\n;;\nesac\n"
+   }
+  },
+  "result": {
+   "code": 1,
+   "stdout": "\u2717 checkpoint migration lock is not a regular file\n",
+   "stderr": "",
+   "changes": {},
+   "requests": []
+  }
+ }
+]

@@ -55,6 +55,7 @@ jobs:
       compose: ${{ steps.app.outputs.compose }}
       telemetry: ${{ steps.app.outputs.telemetry }}
       rust: ${{ steps.app.outputs.rust }}
+      rust-clients: ${{ steps.app.outputs.rust-clients }}
       scanner: ${{ steps.app.outputs.scanner }}
       docker-images: ${{ steps.docker.outputs.changes }}
     steps:
@@ -69,8 +70,14 @@ jobs:
               - '.github/workflows/ci.yml'
             rust:
               - 'runtime/quantum-agent/**'
+              - 'packages/decepticon/decepticon/middleware/kg_internal/migrations/**'
               - 'runtime/python-checkpoint-migrate/**'
               - 'containers/quantum-agent.Dockerfile'
+              - '.github/workflows/ci.yml'
+            rust-clients:
+              - 'clients/launcher-rs/**'
+              - 'clients/tui/**'
+              - 'telemetry-gateway/rust/**'
               - '.github/workflows/ci.yml'
             scanner:
               - 'runtime/sandbox-scanner/**'
@@ -107,6 +114,7 @@ jobs:
             desktop:
               - 'clients/desktop/**'
               - 'runtime/quantum-agent/**'
+              - 'packages/decepticon/decepticon/middleware/kg_internal/migrations/**'
               - 'scripts/desktop/**'
               - 'package.json'
               - 'package-lock.json'
@@ -122,6 +130,7 @@ jobs:
               - '.github/workflows/ci.yml'
             windows-attach:
               - 'runtime/quantum-agent/**'
+              - 'packages/decepticon/decepticon/middleware/kg_internal/migrations/**'
               - '.github/workflows/work-attach-windows.yml'
               - '.github/workflows/ci.yml'
             launcher:
@@ -200,6 +209,7 @@ jobs:
             quantum-agent:
               - 'containers/quantum-agent.Dockerfile'
               - 'runtime/quantum-agent/**'
+              - 'packages/decepticon/decepticon/middleware/kg_internal/migrations/**'
               - 'runtime/python-checkpoint-migrate/**'
               - 'packages/decepticon/decepticon/skills/**'
               - '.github/workflows/ci.yml'
@@ -261,6 +271,30 @@ jobs:
         run: cargo +1.100 fmt --all --check
       - name: Check all targets
         run: cargo +1.100 check --locked --all-targets
+      - name: Test all targets
+        run: cargo +1.100 test --locked --all-targets
+      - name: Lint all targets
+        run: cargo +1.100 clippy --locked --all-targets -- -D warnings
+
+  rust-clients:
+    name: Rust ${{ matrix.crate }} (fmt + test + clippy)
+    needs: changes
+    if: needs.changes.outputs.rust-clients == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        crate: [clients/launcher-rs, clients/tui, telemetry-gateway/rust]
+    defaults:
+      run:
+        working-directory: ${{ matrix.crate }}
+    steps:
+      - uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+      - name: Install pinned Rust toolchain
+        run: rustup toolchain install 1.100 --profile minimal --component rustfmt,clippy
+      - name: Check formatting
+        run: cargo +1.100 fmt --all --check
       - name: Test all targets
         run: cargo +1.100 test --locked --all-targets
       - name: Lint all targets
@@ -852,6 +886,7 @@ jobs:
     needs:
       - changes
       - rust
+      - rust-clients
       - sandbox-scanner
       - compose-validate
       - python
@@ -877,7 +912,7 @@ jobs:
           SECURITY_SELECTED: ${{ needs.changes.outputs.security-qualification }}
           WINDOWS_STORE_SELECTED: ${{ needs.changes.outputs.windows-store }}
           WINDOWS_ATTACH_SELECTED: ${{ needs.changes.outputs.windows-attach }}
-          REQUIRED_JOBS: '["changes","rust","sandbox-scanner","compose-validate","python","cli","launcher","docker-build","docker-build-arm64","security","telemetry","actionlint","desktop-qualification","security-qualification","work-store-qualification","work-attach-qualification"]'
+          REQUIRED_JOBS: '["changes","rust","rust-clients","sandbox-scanner","compose-validate","python","cli","launcher","docker-build","docker-build-arm64","security","telemetry","actionlint","desktop-qualification","security-qualification","work-store-qualification","work-attach-qualification"]'
         run: |
           echo "$RESULTS" | jq -r 'to_entries[] | "\(.key): \(.value.result)"'
           bad=$(echo "$RESULTS" | jq -er --argjson required "$REQUIRED_JOBS" '

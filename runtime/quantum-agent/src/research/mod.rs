@@ -1,23 +1,46 @@
 //! Security research domain logic shared by specialist tools.
 
 pub mod agent_todo;
+pub mod ai_surface;
 pub mod bounty;
 pub mod cache;
 pub mod coverage;
 pub mod cve;
 pub mod dedupe;
+pub mod diff_scope;
+pub mod exploit_search;
 pub mod fuzz;
+pub mod kg_binary;
 pub mod kg_candidate;
+pub mod kg_chains;
 pub mod kg_compat;
+pub mod kg_fuzz;
+pub(crate) mod kg_graph;
 pub mod kg_ingest;
 pub mod kg_ingest_tool;
+pub mod kg_kali;
+pub mod kg_leads;
+pub mod kg_recon;
 pub mod kg_record;
+pub mod kg_sarif;
+pub mod kg_solidity;
 pub mod kg_summary;
+pub mod kg_web;
 pub mod lookup;
 pub mod noise;
+pub mod osint;
 pub mod package;
+mod probe_host;
+#[cfg(test)]
+pub(crate) mod recon_replay;
+pub(crate) mod roe_gate;
 pub mod scanner;
+mod secret_promotion;
+pub mod secret_scanner;
+pub mod secret_validation;
 pub mod shared_notes;
+pub mod subdomain_takeover;
+pub mod tech_detection;
 pub mod threat_model;
 pub mod traces;
 pub mod validate_finding;

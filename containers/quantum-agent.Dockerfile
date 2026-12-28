@@ -4,6 +4,8 @@ FROM rust:1.100-bookworm AS builder
 
 WORKDIR /app
 COPY runtime/quantum-agent/ runtime/quantum-agent/
+# The runtime embeds the graph schema changes from their Python source.
+COPY packages/decepticon/decepticon/middleware/kg_internal/migrations/ packages/decepticon/decepticon/middleware/kg_internal/migrations/
 COPY runtime/python-checkpoint-migrate/ runtime/python-checkpoint-migrate/
 ENV CARGO_BUILD_JOBS=2
 ENV CARGO_TARGET_DIR=/app/runtime/quantum-agent/target

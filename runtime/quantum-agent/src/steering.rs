@@ -1,5 +1,7 @@
 //! Operator guidance queued in `guidance/inbox.jsonl` for a running engagement.
 
+pub mod middleware;
+
 use std::fs::{self, OpenOptions};
 use std::io::Write;
 use std::path::Path;
@@ -8,10 +10,10 @@ use quantum_agent_harness::prelude::{Fail, ToolRef};
 use serde_json::{Map, Value, json};
 use uuid::Uuid;
 
-use crate::evidence::{python_repr, python_repr_str};
 use crate::python_tool::{
     UNBOUND, now_seconds, object, python_error, python_tool, strip, text_arg,
 };
+use crate::python_value::{python_repr, python_repr_str};
 use crate::research::traces::python_ensure_ascii;
 
 const KINDS: [&str; 6] = [
@@ -171,10 +173,11 @@ mod tests {
 
     #[test]
     fn guidance_tools_match_recorded_python_calls() {
-        let tools = tools();
-        parity::assert_specs_match(&tools);
-        let names: Vec<_> = tools.iter().map(|tool| tool.name()).collect();
-        parity::replay(&names, call);
+        parity::assert_matches(
+            include_str!("../fixtures/parity/orchestration.json"),
+            &tools(),
+            call,
+        );
     }
 
     #[tokio::test]

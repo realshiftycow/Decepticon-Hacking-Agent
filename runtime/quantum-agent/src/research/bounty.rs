@@ -20,8 +20,8 @@ use tokio::sync::{Mutex, OnceCell};
 use super::kg_candidate::engagement;
 use super::kg_record::legacy_id;
 use crate::reporting::kg::{python_str, python_truthy};
+use crate::roe::matches_domain_glob;
 use crate::sandbox::client::normalize_workspace;
-use crate::sandbox::roe::matches_domain_glob;
 
 const COMMONLY_EXCLUDED: &[&str] = &[
     "self-xss",
@@ -230,7 +230,7 @@ fn now_secs() -> f64 {
         .unwrap_or(0.0)
 }
 
-fn graph_fail(error: String) -> Fail {
+pub(crate) fn graph_fail(error: String) -> Fail {
     if error.starts_with("KGStore missing required env vars") {
         Fail::Py("KGStoreConfigError", error)
     } else {
@@ -701,12 +701,12 @@ pub fn format_report_tool() -> ToolRef {
 }
 
 #[derive(Default)]
-struct Neo4jGraphStore {
+pub(crate) struct Neo4jGraphStore {
     graph: OnceCell<Graph>,
 }
 
 impl Neo4jGraphStore {
-    async fn graph(&self) -> Result<&Graph, String> {
+    pub(crate) async fn graph(&self) -> Result<&Graph, String> {
         self.graph
             .get_or_try_init(|| async {
                 let required = |key: &str| {

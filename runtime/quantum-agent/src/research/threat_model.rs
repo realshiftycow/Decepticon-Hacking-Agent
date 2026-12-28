@@ -14,6 +14,10 @@ use quantum_agent_harness::quantum_agent_llm::tool::{ToolOutput, ToolRuntime};
 use regex::Regex;
 use serde_json::{Map, Value, json};
 
+use crate::python_tool::MAX_JSON_DEPTH;
+use crate::python_url::SplitUrl;
+
+const TOO_DEEP: &str = "maximum recursion depth exceeded while decoding a JSON value";
 const UNBOUND: &str = "no engagement workspace is bound to this tool call; the run state carries workspace_path and EngagementContextMiddleware binds it per call";
 const PYDANTIC_MISSING: &str = "https://errors.pydantic.dev/2.13/v/missing";
 const PYDANTIC_STRING: &str = "https://errors.pydantic.dev/2.13/v/string_type";
@@ -29,6 +33,12 @@ const REQUIRED_SECTIONS: [&str; 4] = [
 const GET_DOC: &str = "Retrieve the shared threat model for a target.\n\nWHEN TO USE: Before starting any testing on a target. Read the shared\nthreat model to understand trust boundaries, attack surface, and\nseverity calibration agreed by the team.";
 const SAVE_DOC: &str = "Save or replace the shared threat model for a target.\n\nWHEN TO USE: After initial reconnaissance, create the canonical threat\nmodel that all agents will reference. Must include 4 sections:\nOverview, Trust Boundaries, Attack Surface, Severity Calibration.\n\nArgs:\n    target: The target identifier\n    content: The threat model text (min 400 chars, must contain all 4 required sections)";
 const AMEND_DOC: &str = "Append an amendment to the existing threat model.\n\nWHEN TO USE: When new information surfaces during testing that changes\nthe threat model (new trust boundary, attack surface expansion, etc.).\nAmendments are append-only and attributed.";
+
+/// Schemes for which Python's `urlparse` cuts `;params` off the path.
+const PARAMS_SCHEMES: [&str; 16] = [
+    "", "ftp", "hdl", "prospero", "http", "imap", "https", "shttp", "rtsp", "rtsps", "rtspu",
+    "sip", "sips", "mms", "sftp", "tel",
+];
 
 static MODEL_LOCK: Mutex<()> = Mutex::new(());
 
@@ -107,20 +117,6 @@ fn models_dir(workspace: &Path) -> PathBuf {
     workspace.join("threat_models")
 }
 
-fn scheme_char(ch: char) -> bool {
-    ch.is_ascii_alphanumeric() || matches!(ch, '+' | '-' | '.')
-}
-
-fn split_netloc(url: &str) -> (&str, &str) {
-    let mut delim = url.len();
-    for marker in ['/', '?', '#'] {
-        if let Some(index) = url[2.min(url.len())..].find(marker) {
-            delim = delim.min(index + 2.min(url.len()));
-        }
-    }
-    (&url[2.min(url.len())..delim], &url[delim..])
-}
-
 fn hostinfo(netloc: &str) -> (&str, Option<&str>) {
     let hostinfo = netloc
         .rsplit_once('@')
@@ -176,40 +172,24 @@ fn python_port(port: Option<&str>) -> Result<Option<u16>, ThreatModelError> {
 }
 
 fn urlparse(url: &str) -> Result<(String, Option<String>, Option<u16>, String), ThreatModelError> {
-    let mut rest = url.trim_start_matches(|ch: char| ch <= ' ');
-    let mut scheme = String::new();
-    if let Some(index) = rest.find(':')
-        && index > 0
-        && rest.as_bytes()[0].is_ascii_alphabetic()
-        && rest[..index].chars().all(scheme_char)
-    {
-        scheme = rest[..index].to_ascii_lowercase();
-        rest = &rest[index + 1..];
-    }
-    let mut netloc = "";
-    if rest.starts_with("//") {
-        if (rest.contains('[') && !rest.contains(']'))
-            || (rest.contains(']') && !rest.contains('['))
-        {
-            return Err(ThreatModelError::new("ValueError", "Invalid IPv6 URL"));
-        }
-        let split = split_netloc(rest);
-        netloc = split.0;
-        rest = split.1;
-    }
-    if let Some((path, _)) = rest.split_once('#') {
-        rest = path;
-    }
-    if let Some((path, _)) = rest.split_once('?') {
-        rest = path;
-    }
-    let (hostname, port) = hostinfo(netloc);
-    Ok((
+    let SplitUrl {
         scheme,
-        python_hostname(hostname),
-        python_port(port)?,
-        rest.to_string(),
-    ))
+        netloc,
+        mut path,
+        ..
+    } = SplitUrl::parse(url).map_err(|error| match error {
+        Fail::Py(kind, message) => ThreatModelError::new(kind, message),
+        other => ThreatModelError::new("ValueError", format!("{other:?}")),
+    })?;
+    if PARAMS_SCHEMES.contains(&scheme.as_str()) {
+        let last_segment = path.rfind('/').unwrap_or(0);
+        if let Some(params) = path[last_segment..].find(';') {
+            path.truncate(last_segment + params);
+        }
+    }
+    let (hostname, port) = hostinfo(&netloc);
+    let hostname = python_hostname(hostname);
+    Ok((scheme, hostname, python_port(port)?, path))
 }
 
 pub fn normalize_target(target: &str) -> Result<String, ThreatModelError> {
@@ -220,7 +200,7 @@ pub fn normalize_target(target: &str) -> Result<String, ThreatModelError> {
     let scp = SCP.get_or_init(|| Regex::new(r"^git@([^:]+):(.+?)(\.git)?$").expect("scp"));
     let git = GIT.get_or_init(|| Regex::new(r"\.git$").expect("git"));
     let mut target = python_strip(target).to_string();
-    target = creds.replace(&target, "://").into_owned();
+    target = creds.replace_all(&target, "://").into_owned();
     if let Some(captures) = scp.captures(&target) {
         target = format!("https://{}/{}", &captures[1], &captures[2]);
     }
@@ -233,7 +213,11 @@ pub fn normalize_target(target: &str) -> Result<String, ThreatModelError> {
             Some(port) if port != 80 && port != 443 && port != 0 => format!(":{port}"),
             _ => String::new(),
         };
-        return Ok(format!("{host}{port}{}", path.trim_end_matches('/')));
+        return Ok(format!(
+            "{}{port}{}",
+            host.to_lowercase(),
+            path.trim_end_matches('/')
+        ));
     }
     let path = if target.is_empty() {
         Path::new(".")
@@ -470,6 +454,7 @@ fn line_col(source: &str, index: usize) -> (usize, usize) {
 struct Parser<'a> {
     bytes: &'a [u8],
     index: usize,
+    depth: usize,
     source: &'a str,
 }
 
@@ -518,6 +503,18 @@ impl Parser<'_> {
         }
     }
 
+    /// A value inside an array or object. Too deep a model file would overflow
+    /// the stack, so it fails like Python's `RecursionError`.
+    fn parse_nested(&mut self) -> Result<StoreJson, String> {
+        self.depth += 1;
+        if self.depth > MAX_JSON_DEPTH {
+            return Err(TOO_DEEP.into());
+        }
+        let value = self.parse_value()?;
+        self.depth -= 1;
+        Ok(value)
+    }
+
     fn starts_with(&self, token: &[u8]) -> bool {
         self.bytes[self.index..].starts_with(token)
     }
@@ -540,7 +537,7 @@ impl Parser<'_> {
             return Ok(StoreJson::Array(items));
         }
         loop {
-            items.push(self.parse_value()?);
+            items.push(self.parse_nested()?);
             self.skip_ws();
             match self.bump()? {
                 b',' => {
@@ -576,7 +573,7 @@ impl Parser<'_> {
             if self.bump()? != b':' {
                 return Err(self.error("Expecting ':' delimiter"));
             }
-            let value = self.parse_value()?;
+            let value = self.parse_nested()?;
             if let Some((_, slot)) = fields.iter_mut().find(|(name, _)| name == &key) {
                 *slot = value;
             } else {
@@ -752,12 +749,18 @@ fn parse_json(text: &str) -> Result<StoreJson, ThreatModelError> {
     let mut parser = Parser {
         bytes: text.as_bytes(),
         index: 0,
+        depth: 0,
         source: text,
     };
     parser.skip_ws();
-    let value = parser
-        .parse_value()
-        .map_err(|message| ThreatModelError::new("JSONDecodeError", message))?;
+    let value = parser.parse_value().map_err(|message| {
+        let kind = if message == TOO_DEEP {
+            "RecursionError"
+        } else {
+            "JSONDecodeError"
+        };
+        ThreatModelError::new(kind, message)
+    })?;
     parser.skip_ws();
     if parser.index != parser.bytes.len() {
         return Err(ThreatModelError::new(
@@ -1986,5 +1989,37 @@ mod tests {
             dump_get(&format!("get_after_{name}"), json!({"target": name}));
         }
         unfreeze();
+    }
+
+    #[test]
+    fn deeply_nested_json_is_refused() {
+        let nested = |levels: usize| "[".repeat(levels) + &"]".repeat(levels);
+        assert!(parse_json(&nested(MAX_JSON_DEPTH)).is_ok());
+        for levels in [MAX_JSON_DEPTH + 2, 100_000] {
+            assert_eq!(
+                parse_json(&nested(levels)).unwrap_err().kind,
+                "RecursionError"
+            );
+        }
+    }
+
+    #[test]
+    fn results_match_recorded_python_results() {
+        crate::python_tool::parity::assert_matches(
+            include_str!("../../fixtures/parity/threat_model.json"),
+            &tools(),
+            |name, workspace, args| {
+                let text = |key: &str| args.get(key).and_then(Value::as_str).unwrap_or("");
+                let (workspace, target) = (workspace.unwrap(), text("target"));
+                match name {
+                    "get_threat_model" => get_threat_model(workspace, target),
+                    "save_threat_model" => save_threat_model(workspace, target, text("content")),
+                    _ => {
+                        amend_threat_model(workspace, target, text("addendum"), text("agent_name"))
+                    }
+                }
+                .map_err(|e| Fail::Py(e.kind, e.message))
+            },
+        );
     }
 }

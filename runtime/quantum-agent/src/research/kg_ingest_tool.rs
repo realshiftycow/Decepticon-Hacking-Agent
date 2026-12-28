@@ -574,12 +574,16 @@ fn pydantic_input(value: &Value) -> String {
     }
 }
 
+/// Deeper elements are refused, so that a report cannot overflow the stack.
+const MAX_XML_DEPTH: usize = 500;
+
 struct XmlCursor<'a> {
     text: &'a str,
     bytes: &'a [u8],
     pos: usize,
     line: usize,
     col: usize,
+    depth: usize,
 }
 
 impl<'a> XmlCursor<'a> {
@@ -590,6 +594,7 @@ impl<'a> XmlCursor<'a> {
             pos: 0,
             line: 1,
             col: 0,
+            depth: 0,
         }
     }
 
@@ -862,7 +867,12 @@ fn parse_element(cursor: &mut XmlCursor<'_>) -> Result<XmlElement, String> {
             continue;
         }
         if cursor.peek() == Some(b'<') {
+            cursor.depth += 1;
+            if cursor.depth >= MAX_XML_DEPTH {
+                return Err(cursor.error("elements are nested too deeply"));
+            }
             children.push(parse_element(cursor)?);
+            cursor.depth -= 1;
             continue;
         }
         if cursor.peek() == Some(b'&') {

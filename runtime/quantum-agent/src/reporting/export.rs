@@ -33,7 +33,7 @@ pub struct ExportError {
 }
 
 #[derive(Debug, Clone)]
-enum Json {
+pub(crate) enum Json {
     Null,
     Bool(bool),
     Int(String),
@@ -47,7 +47,7 @@ enum Json {
 }
 
 impl Json {
-    fn get<'a>(&'a self, key: &str) -> Option<&'a Json> {
+    pub(crate) fn get<'a>(&'a self, key: &str) -> Option<&'a Json> {
         match self {
             Json::Object(fields) => fields
                 .iter()
@@ -57,7 +57,7 @@ impl Json {
         }
     }
 
-    fn type_name(&self) -> &'static str {
+    pub(crate) fn type_name(&self) -> &'static str {
         match self {
             Json::Null => "NoneType",
             Json::Bool(_) => "bool",
@@ -325,7 +325,7 @@ fn path_exists(path: &Path) -> bool {
     fs::metadata(path).is_ok()
 }
 
-fn mkdir_p(path: &Path) -> Result<(), ExportError> {
+pub(crate) fn mkdir_p(path: &Path) -> Result<(), ExportError> {
     if path_exists(path) {
         if path.is_dir() {
             return Ok(());
@@ -368,7 +368,7 @@ fn read_text_or_skip(path: &Path) -> Result<Option<String>, ExportError> {
     }
 }
 
-fn decode_utf8(bytes: &[u8]) -> Result<String, ExportError> {
+pub(crate) fn decode_utf8(bytes: &[u8]) -> Result<String, ExportError> {
     match std::str::from_utf8(bytes) {
         Ok(text) => Ok(text.to_owned()),
         Err(error) => {
@@ -391,7 +391,7 @@ fn decode_utf8(bytes: &[u8]) -> Result<String, ExportError> {
     }
 }
 
-fn os_error(path: &Path, error: std::io::Error) -> ExportError {
+pub(crate) fn os_error(path: &Path, error: std::io::Error) -> ExportError {
     let display = path.display();
     match error.raw_os_error() {
         Some(2) => ExportError {
@@ -504,7 +504,7 @@ fn dump_tool(value: &Json) -> String {
     dump(value, false)
 }
 
-fn dump(value: &Json, ensure_ascii: bool) -> String {
+pub(crate) fn dump(value: &Json, ensure_ascii: bool) -> String {
     let mut out = String::new();
     write_json(&mut out, value, 0, ensure_ascii);
     out
@@ -570,7 +570,7 @@ fn pad(out: &mut String, indent: usize) {
     }
 }
 
-fn write_string(out: &mut String, text: &str, ensure_ascii: bool) {
+pub(crate) fn write_string(out: &mut String, text: &str, ensure_ascii: bool) {
     out.push('"');
     for ch in text.chars() {
         match ch {
@@ -629,7 +629,7 @@ fn python_float(value: f64) -> String {
     text
 }
 
-fn parse_json(text: &str) -> Result<Json, String> {
+pub(crate) fn parse_json(text: &str) -> Result<Json, String> {
     if text.starts_with('\u{feff}') {
         return Err(
             "Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)".into(),
@@ -638,6 +638,7 @@ fn parse_json(text: &str) -> Result<Json, String> {
     let mut parser = Parser {
         bytes: text.as_bytes(),
         index: 0,
+        depth: 0,
         source: text,
     };
     parser.skip_ws();
@@ -652,6 +653,7 @@ fn parse_json(text: &str) -> Result<Json, String> {
 struct Parser<'a> {
     bytes: &'a [u8],
     index: usize,
+    depth: usize,
     source: &'a str,
 }
 
@@ -673,11 +675,40 @@ impl Parser<'_> {
     }
 
     fn error(&self, message: &str) -> String {
-        let (line, column) = line_col(self.source, self.index);
-        format!(
-            "{message}: line {line} column {column} (char {})",
-            self.index
-        )
+        self.error_at(message, self.index)
+    }
+
+    /// The text of Python's `JSONDecodeError` for the byte at `index`.
+    fn error_at(&self, message: &str, index: usize) -> String {
+        let (line, column) = line_col(self.source, index);
+        let before = self.source.bytes().take(index);
+        let chars = before.filter(|byte| byte & 0xC0 != 0x80).count();
+        format!("{message}: line {line} column {column} (char {chars})")
+    }
+
+    /// Takes `expected`, or reports the byte that stands in its place.
+    fn expect(&mut self, expected: u8, message: &str) -> Result<(), String> {
+        if self.peek() != Some(expected) {
+            return Err(self.error(message));
+        }
+        self.index += 1;
+        Ok(())
+    }
+
+    /// Takes `close` and gives `true`, or takes a comma before another item.
+    fn closes(&mut self, close: u8, trailing: &str) -> Result<bool, String> {
+        self.skip_ws();
+        if self.peek() == Some(close) {
+            self.index += 1;
+            return Ok(true);
+        }
+        let comma = self.index;
+        self.expect(b',', "Expecting ',' delimiter")?;
+        self.skip_ws();
+        if self.peek() == Some(close) {
+            return Err(self.error_at(trailing, comma));
+        }
+        Ok(false)
     }
 
     fn parse_value(&mut self) -> Result<Json, String> {
@@ -692,12 +723,25 @@ impl Parser<'_> {
                 self.parse_literal(b"-Infinity", Json::NegInf)
             }
             Some(b'"') => Ok(Json::String(self.parse_string()?)),
-            Some(b'[') => self.parse_array(),
-            Some(b'{') => self.parse_object(),
+            Some(open @ (b'[' | b'{')) => self.parse_nested(open),
             Some(b'-' | b'0'..=b'9') => self.parse_number(),
             Some(_) => Err(self.error("Expecting value")),
             None => Err(self.error("Expecting value")),
         }
+    }
+
+    fn parse_nested(&mut self, open: u8) -> Result<Json, String> {
+        self.depth += 1;
+        if self.depth > crate::python_tool::MAX_JSON_DEPTH {
+            return Err(self.error("maximum recursion depth exceeded"));
+        }
+        let value = if open == b'[' {
+            self.parse_array()
+        } else {
+            self.parse_object()
+        };
+        self.depth -= 1;
+        value
     }
 
     fn starts_with(&self, token: &[u8]) -> bool {
@@ -723,16 +767,8 @@ impl Parser<'_> {
         }
         loop {
             items.push(self.parse_value()?);
-            self.skip_ws();
-            match self.bump()? {
-                b',' => {
-                    self.skip_ws();
-                    if self.peek() == Some(b']') {
-                        return Err(self.error("Expecting value"));
-                    }
-                }
-                b']' => return Ok(Json::Array(items)),
-                _ => return Err(self.error("Expecting ',' delimiter")),
+            if self.closes(b']', "Illegal trailing comma before end of array")? {
+                return Ok(Json::Array(items));
             }
         }
     }
@@ -752,42 +788,33 @@ impl Parser<'_> {
             }
             let key = self.parse_string()?;
             self.skip_ws();
-            if self.bump()? != b':' {
-                return Err(self.error("Expecting ':' delimiter"));
-            }
+            self.expect(b':', "Expecting ':' delimiter")?;
             let value = self.parse_value()?;
             if let Some((_, existing)) = fields.iter_mut().find(|(name, _)| name == &key) {
                 *existing = value;
             } else {
                 fields.push((key, value));
             }
-            self.skip_ws();
-            match self.bump()? {
-                b',' => {
-                    self.skip_ws();
-                    if self.peek() == Some(b'}') {
-                        return Err(self.error("Expecting property name enclosed in double quotes"));
-                    }
-                }
-                b'}' => return Ok(Json::Object(fields)),
-                _ => return Err(self.error("Expecting ',' delimiter")),
+            if self.closes(b'}', "Illegal trailing comma before end of object")? {
+                return Ok(Json::Object(fields));
             }
         }
     }
 
     fn parse_string(&mut self) -> Result<String, String> {
-        if self.bump()? != b'"' {
-            return Err(self.error("Expecting value"));
-        }
+        let opening = self.index;
+        let unterminated = self.error_at("Unterminated string starting at", opening);
+        self.expect(b'"', "Expecting value")?;
         let mut out = String::new();
         loop {
-            let byte = self
-                .bump()
-                .map_err(|_| self.error("Unterminated string starting at"))?;
+            let byte = self.bump().map_err(|_| unterminated.clone())?;
             match byte {
                 b'"' => return Ok(out),
+                b'\\' if self.peek().is_none() => return Err(unterminated),
                 b'\\' => out.push(self.parse_escape()?),
-                0x00..=0x1F => return Err(self.error("Invalid control character at")),
+                0x00..=0x1F => {
+                    return Err(self.error_at("Invalid control character at", self.index - 1));
+                }
                 _ => {
                     let start = self.index - 1;
                     let width = utf8_width(byte).map_err(|_| self.error("Expecting value"))?;
@@ -804,6 +831,7 @@ impl Parser<'_> {
     }
 
     fn parse_escape(&mut self) -> Result<char, String> {
+        let escape = self.index - 1;
         match self.bump()? {
             b'"' => Ok('"'),
             b'\\' => Ok('\\'),
@@ -814,7 +842,7 @@ impl Parser<'_> {
             b'r' => Ok('\r'),
             b't' => Ok('\t'),
             b'u' => self.parse_unicode_escape(),
-            _ => Err(self.error("Invalid \\escape")),
+            _ => Err(self.error_at("Invalid \\escape", escape)),
         }
     }
 
@@ -838,18 +866,30 @@ impl Parser<'_> {
     }
 
     fn parse_hex_unit(&mut self) -> Result<u16, String> {
+        let start = self.index - 1;
+        let invalid = |parser: &Self| parser.error_at("Invalid \\uXXXX escape", start);
         let mut value = 0u16;
         for _ in 0..4 {
-            let byte = self.bump()?;
+            let byte = self.bump().map_err(|_| invalid(self))?;
             let digit = match byte {
                 b'0'..=b'9' => byte - b'0',
                 b'a'..=b'f' => byte - b'a' + 10,
                 b'A'..=b'F' => byte - b'A' + 10,
-                _ => return Err(self.error("Invalid \\uXXXX escape")),
+                _ => return Err(invalid(self)),
             };
             value = (value << 4) | u16::from(digit);
         }
         Ok(value)
+    }
+
+    /// Moves past the digits at `index`, if there are any.
+    fn digits_at(&mut self, index: usize) -> bool {
+        let digits = self.bytes.iter().skip(index);
+        let count = digits.take_while(|byte| byte.is_ascii_digit()).count();
+        if count > 0 {
+            self.index = index + count;
+        }
+        count > 0
     }
 
     fn parse_number(&mut self) -> Result<Json, String> {
@@ -865,32 +905,14 @@ impl Parser<'_> {
                     self.index += 1;
                 }
             }
-            _ => return Err(self.error("Expecting value")),
+            _ => return Err(self.error_at("Expecting value", start)),
         }
-        let mut is_float = false;
-        if self.peek() == Some(b'.') {
-            is_float = true;
-            self.index += 1;
-            if !matches!(self.peek(), Some(b'0'..=b'9')) {
-                return Err(self.error("Expecting value"));
-            }
-            while matches!(self.peek(), Some(b'0'..=b'9')) {
-                self.index += 1;
-            }
-        }
-        if matches!(self.peek(), Some(b'e' | b'E')) {
-            is_float = true;
-            self.index += 1;
-            if matches!(self.peek(), Some(b'+' | b'-')) {
-                self.index += 1;
-            }
-            if !matches!(self.peek(), Some(b'0'..=b'9')) {
-                return Err(self.error("Expecting value"));
-            }
-            while matches!(self.peek(), Some(b'0'..=b'9')) {
-                self.index += 1;
-            }
-        }
+        // A point or exponent without digits is not part of the number.
+        let point = self.peek() == Some(b'.') && self.digits_at(self.index + 1);
+        let signed = matches!(self.bytes.get(self.index + 1), Some(b'+' | b'-'));
+        let exponent = self.index + 1 + usize::from(signed);
+        let exponent = matches!(self.peek(), Some(b'e' | b'E')) && self.digits_at(exponent);
+        let is_float = point || exponent;
         let token = std::str::from_utf8(&self.bytes[start..self.index])
             .map_err(|_| self.error("Expecting value"))?;
         if is_float {
@@ -1532,5 +1554,16 @@ mod tests {
             fs::read(ws.join("export/uni-report.md")).unwrap().len(),
             103
         );
+    }
+
+    #[test]
+    fn json_nesting_is_limited() {
+        let limit = crate::python_tool::MAX_JSON_DEPTH;
+        let nested = |depth: usize| "[".repeat(depth) + &"]".repeat(depth);
+        assert!(parse_json(&nested(limit)).is_ok());
+        assert!(parse_json(&nested(limit + 1)).is_err());
+        assert!(parse_json(&"{\"a\":".repeat(200_000)).is_err());
+        let siblings = format!("[{}]", vec!["[]"; limit + 1].join(","));
+        assert!(parse_json(&siblings).is_ok());
     }
 }

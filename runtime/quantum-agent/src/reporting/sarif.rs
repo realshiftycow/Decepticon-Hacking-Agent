@@ -15,8 +15,9 @@ use sha2::{Digest, Sha256};
 
 use super::kg::{
     KnowledgeGraph, Node, load_engagement_graph, prop_or_empty, python_json, python_str,
-    python_truthy, valid_engagement,
+    python_truthy,
 };
+use super::scoped_io::resolve_owned_scope;
 use crate::workspace::{LOCKED_ROE_ERROR, WorkspaceScope};
 
 const SARIF_VERSION: &str = "2.1.0";
@@ -27,12 +28,6 @@ const DRIVER_INFORMATION_URI: &str = "https://github.com/BitterSecurity/Deceptic
 const MAX_OUTPUT_BYTES: usize = 1024 * 1024;
 static RULE_ID_SAFE: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"[^A-Za-z0-9_.\-:]+").expect("rule id"));
-
-struct OwnedScope {
-    engagement_name: String,
-    graph_label: String,
-    workspace: String,
-}
 
 pub fn render_sarif(graph: &KnowledgeGraph, engagement_id: &str) -> String {
     let mut nodes: Vec<&Node> = graph
@@ -1017,6 +1012,7 @@ fn parse_py_json(text: &str) -> Result<PyJson, ()> {
     let mut parser = Parser {
         chars: text.chars().collect(),
         index: 0,
+        depth: 0,
     };
     parser.skip();
     let value = parser.value()?;
@@ -1030,6 +1026,7 @@ fn parse_py_json(text: &str) -> Result<PyJson, ()> {
 struct Parser {
     chars: Vec<char>,
     index: usize,
+    depth: usize,
 }
 
 impl Parser {
@@ -1063,6 +1060,18 @@ impl Parser {
             Some('-') | Some('0'..='9') => self.number(),
             _ => Err(()),
         }
+    }
+
+    /// A value inside an array or object. Too deep a file would overflow the
+    /// stack, so it counts as malformed.
+    fn nested(&mut self) -> Result<PyJson, ()> {
+        self.depth += 1;
+        if self.depth > crate::python_tool::MAX_JSON_DEPTH {
+            return Err(());
+        }
+        let value = self.value()?;
+        self.depth -= 1;
+        Ok(value)
     }
 
     fn literal(&mut self, text: &str, value: PyJson) -> Result<PyJson, ()> {
@@ -1136,7 +1145,7 @@ impl Parser {
             return Ok(PyJson::Array(items));
         }
         loop {
-            items.push(self.value()?);
+            items.push(self.nested()?);
             self.skip();
             match self.bump() {
                 Some(',') => {
@@ -1166,7 +1175,7 @@ impl Parser {
             if self.bump() != Some(':') {
                 return Err(());
             }
-            let value = self.value()?;
+            let value = self.nested()?;
             if let Some(existing) = entries.iter_mut().find(|(name, _)| name == &key) {
                 existing.1 = value;
             } else {
@@ -1236,60 +1245,6 @@ impl Parser {
             Ok(PyJson::Int(token))
         }
     }
-}
-
-fn resolve_owned_scope(state: &Value, config: Option<&Value>) -> Result<OwnedScope, String> {
-    let Some(state) = state.as_object() else {
-        return Err("trusted engagement state missing".into());
-    };
-    let Some(label) = state.get("engagement_name").and_then(Value::as_str) else {
-        return Err("trusted engagement label invalid".into());
-    };
-    let graph_label = match state.get("kg_engagement") {
-        Some(value) => value
-            .as_str()
-            .ok_or_else(|| "trusted engagement label invalid".to_string())?,
-        None => label,
-    };
-    for value in [label, graph_label] {
-        if value != value.trim() || !valid_engagement(value) {
-            return Err("trusted engagement label invalid".into());
-        }
-    }
-    let Some(workspace) = state.get("workspace_path").and_then(Value::as_str) else {
-        return Err("engagement workspace mismatch".into());
-    };
-    if workspace != "/workspace" && workspace != format!("/workspace/{label}") {
-        return Err("engagement workspace mismatch".into());
-    }
-    if let Some(config) = config {
-        let Some(config) = config.as_object() else {
-            return Err("run config invalid".into());
-        };
-        let configurable = match config.get("configurable") {
-            Some(value) => value
-                .as_object()
-                .ok_or_else(|| "run config invalid".to_string())?,
-            None => config,
-        };
-        for (key, expected) in [
-            ("engagement_name", label),
-            ("kg_engagement", graph_label),
-            ("workspace_path", workspace),
-        ] {
-            if configurable
-                .get(key)
-                .is_some_and(|found| found.as_str() != Some(expected))
-            {
-                return Err("run config and engagement state mismatch".into());
-            }
-        }
-    }
-    Ok(OwnedScope {
-        engagement_name: label.to_owned(),
-        graph_label: graph_label.to_owned(),
-        workspace: workspace.to_owned(),
-    })
 }
 
 fn result_for(node: &Node, rule_index_by_id: &Map<String, Value>) -> Value {
@@ -2344,5 +2299,12 @@ mod tests {
             SARIF_SCHEMA,
             "https://docs.oasis-open.org/sarif/sarif/v2.1.0/errata01/os/schemas/sarif-schema-2.1.0.json"
         );
+    }
+
+    #[test]
+    fn deeply_nested_json_is_refused() {
+        let nested = |levels: usize| "[".repeat(levels) + &"]".repeat(levels);
+        assert!(parse_py_json(&nested(100)).is_ok());
+        assert!(parse_py_json(&nested(100_000)).is_err());
     }
 }

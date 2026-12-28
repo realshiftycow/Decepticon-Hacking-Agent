@@ -1370,3 +1370,11 @@ async fn live_unreachable_neo4j_raises_service_unavailable() {
         std::env::var("KG_NMAP_DUMP_DIR").unwrap_or_else(|_| "/tmp/kg-nmap-xml-compare".into());
     std::fs::write(format!("{dir}/quantum-unreach.json"), error).expect("unreach dump");
 }
+
+#[test]
+fn deeply_nested_xml_is_refused() {
+    let nested = |depth: usize| "<a>".repeat(depth) + &"</a>".repeat(depth);
+    assert!(super::parse_xml_document(&nested(500)).is_ok());
+    assert!(super::parse_xml_document(&nested(501)).is_err());
+    assert!(super::parse_xml_document(&nested(100_000)).is_err());
+}

@@ -11,169 +11,10 @@ use serde_json::{Map, Value, json};
 use sha1::{Digest, Sha1};
 
 use super::kg_candidate::engagement;
-
-const REVISION: &str = "MATCH (n) WHERE n.engagement = $engagement \
-RETURN coalesce(max(n.lastupdated), 0) AS rev";
-
-pub(super) const CANONICAL_KINDS: &[&str] = &[
-    "Host",
-    "Network",
-    "Domain",
-    "Service",
-    "URL",
-    "CloudResource",
-    "Container",
-    "User",
-    "Group",
-    "Credential",
-    "Secret",
-    "Session",
-    "Vulnerability",
-    "CVE",
-    "Misconfiguration",
-    "Weakness",
-    "Repository",
-    "SourceFile",
-    "CodeLocation",
-    "Contract",
-    "Technique",
-    "Entrypoint",
-    "CrownJewel",
-    "AttackPath",
-    "Finding",
-    "Candidate",
-    "Hypothesis",
-    "Patch",
-    "DetectionFired",
-    "DefenseAction",
-    "ADAIACA",
-    "ADCertTemplate",
-    "ADComputer",
-    "ADContainer",
-    "ADDomain",
-    "ADEnterpriseCA",
-    "ADGPO",
-    "ADGroup",
-    "ADIssuancePolicy",
-    "ADLocalGroup",
-    "ADNTAuthStore",
-    "ADOU",
-    "ADRootCA",
-    "ADUser",
-    "Function",
-    "StateVar",
-    "Event",
-    "CustomError",
-    "Enum",
-    "Struct",
-    "Pragma",
-    "Technology",
-];
-
-pub(super) const CANONICAL_EDGE_KINDS: &[&str] = &[
-    "HOSTS",
-    "RESOLVES_TO",
-    "CONTAINS",
-    "EXPOSES",
-    "ROUTES_TO",
-    "PART_OF",
-    "MANAGES",
-    "RUNS",
-    "AUTHENTICATES_TO",
-    "HAS_SESSION",
-    "MEMBER_OF",
-    "CAN_ACCESS",
-    "ADMIN_TO",
-    "OWNS",
-    "GRANTS",
-    "AFFECTS",
-    "HAS_VULN",
-    "EXPLOITS",
-    "ENABLES",
-    "LEAKS",
-    "LEADS_TO",
-    "DEFINED_IN",
-    "INSTANCE_OF",
-    "PIVOTS_TO",
-    "ESCALATES_TO",
-    "REACHES",
-    "STARTS_AT",
-    "STEP",
-    "USES",
-    "VALIDATES",
-    "DERIVED_FROM",
-    "PATCHES",
-    "MAPS_TO",
-    "DETECTED",
-    "USES_RULE",
-    "ALLOWED_TO_DELEGATE",
-    "ALLOWED_TO_ACT",
-    "HAS_SID_HISTORY",
-    "GP_LINK",
-    "PUBLISHED_TO",
-    "HOSTS_CA_SERVICE",
-    "OID_GROUP_LINK",
-    "ROOT_CA_FOR",
-    "ISSUED_SIGNED_BY",
-    "TRUSTED_FOR_NTAUTH",
-    "DUMP_SMSA_PASSWORD",
-    "MEMBER_OF_LOCAL_GROUP",
-    "SAME_FOREST_TRUST",
-    "CROSS_FOREST_TRUST",
-    "ABUSE_TGT_DELEGATION",
-    "SPOOF_SID_HISTORY",
-    "ADCS_ESC1",
-    "ADCS_ESC2",
-    "ADCS_ESC3",
-    "ADCS_ESC4",
-    "ADCS_ESC5",
-    "ADCS_ESC6A",
-    "ADCS_ESC6B",
-    "ADCS_ESC7",
-    "ADCS_ESC8",
-    "ADCS_ESC9A",
-    "ADCS_ESC9B",
-    "ADCS_ESC10A",
-    "ADCS_ESC10B",
-    "ADCS_ESC11",
-    "ADCS_ESC12",
-    "ADCS_ESC13",
-    "ADCS_ESC14",
-    "ADCS_ESC15",
-    "ADCS_ESC16",
-    "GOLDEN_CERT",
-    "SYNC_LAPS_PASSWORD",
-    "DCSYNC",
-    "COERCE_AND_RELAY_NTLM_TO_ADCS",
-    "COERCE_AND_RELAY_NTLM_TO_LDAP",
-    "COERCE_AND_RELAY_NTLM_TO_LDAPS",
-    "COERCE_AND_RELAY_NTLM_TO_SMB",
-    "COERCE_TO_TGT",
-    "HAS_TRUST_KEYS",
-    "SYNCED_TO_ENTRA_USER",
-    "SYNCED_TO_AD_USER",
-    "WRITE_SPN",
-    "READ_LAPS_PASSWORD",
-    "READ_GMSA_PASSWORD",
-    "ADD_KEY_CREDENTIAL_LINK",
-    "ALL_EXTENDED_RIGHTS",
-    "FORCE_CHANGE_PASSWORD",
-    "MANAGE_CA",
-    "MANAGE_CERTIFICATES",
-    "GET_CHANGES",
-    "GET_CHANGES_ALL",
-    "OWNS_LIMITED_RIGHTS",
-    "WRITE_OWNER_LIMITED_RIGHTS",
-    "WRITE_DACL",
-    "WRITE_OWNER",
-    "GENERIC_ALL",
-    "GENERIC_WRITE",
-    "ADD_MEMBER",
-    "ADD_SELF",
-    "WRITE_GP_LINK",
-    "WRITE_ACCOUNT_RESTRICTIONS",
-    "CALLS",
-];
+pub(super) use crate::kg::kinds::{
+    EDGE_KINDS as CANONICAL_EDGE_KINDS, NODE_KINDS as CANONICAL_KINDS,
+};
+use crate::kg::store::REVISION;
 
 #[derive(Clone, Debug, Serialize, PartialEq)]
 struct NodeRow {
@@ -375,7 +216,7 @@ trait ObservationStore: Send + Sync {
 
 /// Internal bridge for parser results. The Neo4j store still owns batch
 /// validation and the single transaction; callers cannot supply provenance.
-pub(super) trait IngestWriter: Send + Sync {
+pub(crate) trait IngestWriter: Send + Sync {
     fn record_parsed<'a>(
         &'a self,
         observations: &'a [Value],
@@ -405,6 +246,58 @@ impl IngestWriter for Neo4jObservationStore {
             episode,
         ))
     }
+}
+
+/// Start of the error for an unset Neo4j connection, as `KGStoreConfigError`
+/// words it.
+pub(crate) const MISSING_ENV: &str = "KGStore missing required env vars: ";
+
+/// Start of the error for a server that cannot be reached.
+pub(crate) const CONNECT_FAILED: &str = "Neo4j connection failed: ";
+
+/// Connects on the first write, so tools can be built before Neo4j is up.
+#[derive(Default)]
+pub(crate) struct LazyObservationStore {
+    inner: tokio::sync::OnceCell<Neo4jObservationStore>,
+}
+
+impl IngestWriter for LazyObservationStore {
+    fn record_parsed<'a>(
+        &'a self,
+        observations: &'a [Value],
+        engagement: &'a str,
+        created_by: &'a str,
+        episode: &'a str,
+    ) -> Fut<'a, Result<Value, String>> {
+        Box::pin(async move {
+            let missing: Vec<_> = [
+                "DECEPTICON_NEO4J_URI",
+                "DECEPTICON_NEO4J_USER",
+                "DECEPTICON_NEO4J_PASSWORD",
+            ]
+            .into_iter()
+            .filter(|key| std::env::var(key).map_or(true, |value| value.trim().is_empty()))
+            .collect();
+            if !missing.is_empty() {
+                return Err(format!("{MISSING_ENV}{}", missing.join(", ")));
+            }
+            let store = self
+                .inner
+                .get_or_try_init(Neo4jObservationStore::from_env)
+                .await?;
+            store
+                .record_parsed(observations, engagement, created_by, episode)
+                .await
+        })
+    }
+}
+
+/// The node and edge rows the store would write for `observations`.
+#[cfg(test)]
+pub(crate) fn rows_for_test(observations: &[Value]) -> Value {
+    let batch = ObservationBatch::from_items(observations).expect("valid batch");
+    Neo4jObservationStore::check_kinds(&batch).expect("canonical kinds");
+    json!({"nodes": batch.nodes, "edges": batch.edges})
 }
 
 async fn record_parsed_with_store(
@@ -441,7 +334,7 @@ impl Neo4jObservationStore {
             .map_err(|error| error.to_string())?;
         let graph = Graph::connect(config)
             .await
-            .map_err(|error| format!("Neo4j connection failed: {error}"))?;
+            .map_err(|error| format!("{CONNECT_FAILED}{error}"))?;
         Self::from_graph(graph).await
     }
 

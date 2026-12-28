@@ -287,6 +287,14 @@ Binaries under `runtime/quantum-agent/src/bin`:
 `workspace_backup`, `quantum_checkpoint_backup`, `python_checkpoint_migrate`,
 `references_hydrate`, `blue_observer`.
 
+Rust versions of Python programs, in the same directory. The Python programs are
+still the ones in use: `decepticon-cli`, `diagnostics`, `litellm_start`,
+`model_catalog`, `provision_roe`, `rea_service`, `sandbox_daemon`,
+`sandbox_browser`, `skillogy`, `skillogy_builder`, `skillogy_evaluation`,
+`skillogy_stix`, `telemetry_build_dashboard`, `telemetry_export_corpus` and
+`telemetry_redact_corpus`. `clients/launcher-rs`, `clients/tui` and `telemetry-gateway/rust`
+are likewise not in use yet.
+
 Quantum operator routes: `GET /_decepticon/local/protocol`,
 `GET /_decepticon/roles/{role}/purpose`, `GET /_decepticon/bundles`,
 `POST /_decepticon/roe/validate`, `POST /_decepticon/roe/preflight`.
