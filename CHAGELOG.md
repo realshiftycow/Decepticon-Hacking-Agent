@@ -17,7 +17,7 @@ dated version section and add a comparison link.
 
 ## [Unreleased]
 
-- Proposed bounded import of stopped v2.2.2 disabled custom-assistant crons with original schedule and timestamps, initial Quantum readback and a source-bound baseline; enabled, thread-bound and system-default crons still refuse before writes ([review branch](https://github.com/BitterSecurity/Decepticon/compare/main...feat/v222-cron-import-20261228); [issue #2034](https://github.com/BitterSecurity/Decepticon/issues/2034)).
+- Proposed bounded import of stopped v2.2.2 disabled custom-assistant crons with original schedule and timestamps, initial Quantum readback and a source-bound baseline; enabled, thread-bound and system-default crons still refuse before writes ([PR #2107](https://github.com/BitterSecurity/Decepticon/pull/2107); [issue #2034](https://github.com/BitterSecurity/Decepticon/issues/2034)).
 - Proposed preservation and validation of published v2.2.2 store Item slot fields during checkpoint preflight; nonempty stores still refuse migration before target writes ([PR #2095](https://github.com/BitterSecurity/Decepticon/pull/2095); [issue #2034](https://github.com/BitterSecurity/Decepticon/issues/2034)).
 - Changelog sync review for the protected status-convergence rule and correction of merged #2091 ([PR #2092](https://github.com/BitterSecurity/Decepticon/pull/2092)).
 - Merged mechanical synchronization of four already-merged PR statuses in this version history; no product behavior or release status changes ([PR #2091](https://github.com/BitterSecurity/Decepticon/pull/2091)).
